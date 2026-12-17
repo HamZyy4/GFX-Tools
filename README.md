@@ -1,44 +1,45 @@
-# GFX Tools
+# GFX Tools — ForktHubX
 
-Android-native companion app for device monitoring, local graphics recommendation presets, and launching installed apps.
+Native Android companion app for live device monitoring, per-game graphics recommendation profiles, a local CPU benchmark, thermal awareness, and game launching.
 
-## Features
-- Graphics recommendation profiles: Smooth, Balanced, HD, Ultra.
-- Target FPS selector (recommendation only).
-- RAM, storage, battery level and battery temperature overview.
-- Launcher app list with tap-to-launch.
-- Dark mobile-first interface.
-- No root, no overlay permission, no game-file modification, and no network permission.
+## Included features
+- Live RAM, storage, battery, battery temperature, Android thermal status, CPU core count, display refresh rate, OpenGL ES version, and Vulkan feature detection.
+- Per-game locally saved graphics profiles: quality, render-resolution recommendation, shadow recommendation, graphics API preference, and target FPS.
+- FPS sampling for the GFX Tools UI itself. It does **not** read or measure FPS inside other games.
+- Short CPU compute benchmark. Scores are device- and run-dependent and are not universal rankings.
+- Thermal warning based on Android thermal status and battery temperature.
+- RAM usage monitor and a shortcut to Android's app-management settings.
+- Indonesia / English language selection and first-run onboarding.
+- App-permission management shortcut and a custom ForktHubX app icon.
+- About branding: FORKTHUBX · Developer @sukitovone.
 
-## Important compatibility note
-Android apps cannot universally force graphics quality, GPU settings, or FPS in third-party games. The graphics controls in this app are recommendations that users apply in each game's own settings. Device-specific behavior and game support vary.
+## Important Android limitations
+A regular, non-root Android app cannot force resolution, shadow quality, graphics API, or FPS in third-party games. These controls are stored as **per-game recommendations** for the user to apply in that game's own settings. Vulkan detection reports device feature support, not whether every game supports Vulkan.
 
-## Build without a PC
-1. Extract this project on Android.
-2. Create a new empty GitHub repository.
-3. In Termux, install Git: `pkg update && pkg install git`.
-4. Move into this extracted project folder.
-5. Run:
+Android manages memory itself. This app does not claim to kill background apps or magically free RAM. The RAM section reports system memory and opens Android settings so the user can manage apps safely.
+
+The FPS analyzer measures this app's own rendered UI frame rate only. Android does not expose a universal API for reading another app's live game FPS.
+
+Battery temperature is not CPU/GPU temperature. Thermal status uses Android's thermal service on API 29+; older versions show it as unavailable. Hardware may expose limited thermal information.
+
+## Build with GitHub Actions from Android / Termux
+1. Extract the project.
+2. In Termux install Git: `pkg update && pkg install git`.
+3. Enter the project folder and push it to your GitHub repository:
+
    ```sh
-   git init
    git add .
-   git commit -m "Initial release - GFX Tools"
-   git branch -M main
-   git remote add origin https://github.com/USERNAME/REPOSITORY.git
-   git push -u origin main
+   git commit -m "Update GFX Tools performance suite"
+   git push
    ```
-6. Open the repository on GitHub → **Actions**. The Android Build workflow will run automatically.
-7. Open the completed workflow → **Artifacts** → download `gfx-tools-android`. It contains a debug APK and a release AAB.
 
-## Install APK
-Download the APK artifact, extract it if GitHub downloads it as a ZIP, then install the `.apk`. Android may ask you to allow installation from your browser/file manager.
-
-## Google Play publishing
-The workflow's release AAB is currently unsigned. Google Play requires an upload key/signing configuration before publishing. Create and protect an upload keystore, then configure Gradle signing using GitHub Actions Secrets. Never commit keystore files or passwords. Also prepare a privacy policy, store listing, screenshots, app icon, content rating, and complete Play Console's current app-content/data-safety declarations. Test on physical devices before release.
+4. Open GitHub → Actions → Android Build. The workflow builds a debug APK and release AAB and uploads both as artifacts.
+5. Download `gfx-tools-android` from the completed workflow. The AAB is unsigned; configure a protected upload keystore through GitHub Actions Secrets before Google Play publishing.
 
 ## App identity
 - Application ID: `com.forkt.gfx`
-- Version: `1.0.0`
-- Developer credit: `@sukitovone`
+- Version: `2.0.0`
+- Brand: `FORKTHUBX`
+- Developer: `@sukitovone`
 
-Change the application ID before first Play Store publication if you want a different permanent package name.
+Test on multiple physical devices before release. Benchmark results and thermal readings vary by hardware and Android vendor implementation.
